@@ -1,5 +1,50 @@
 {
   "game": {
     "title": "Secret Penguin"
+  },
+  "peng": {
+    "howTo": "How to play",
+    "how": {
+      "walk": "Act like a dummy: tap the ice and waddle like everyone else",
+      "fish": "Stand in the holes to get 4 fish. When music plays, freeze!",
+      "snow": "Spot your friends and hit them with a snowball (only 3)"
+    },
+    "botsHint": "Playing solo? Add bots with the “🤖 Add bot” button above",
+    "rounds": "Rounds",
+    "roundsValue": "Rounds: {n}",
+    "round": "Round {round} of {total}",
+    "youAre": "That's you!",
+    "where": "👁 Where am I?",
+    "walk": "🚶 Walk",
+    "throw": "⚪ Throw",
+    "stop": "✋ Freeze",
+    "freeze": "🎵 FREEZE!",
+    "ghost": "You're caught! As a ghost, throw your last snowballs",
+    "ghostEmpty": "You're caught. Watch the others!",
+    "warmup": "Snowballs in {n}s",
+    "field": "Ice floe full of penguins",
+    "fishLabel": "Your fish: {n} of 4",
+    "ballsLabel": "Snowballs: {n}",
+    "feed": {
+      "fish0": "🐟 at the red hole",
+      "fish1": "🐟 at the blue hole",
+      "fish2": "🐟 at the yellow hole",
+      "fish3": "🐟 at the green hole",
+      "miss": "{by} hit a dummy!",
+      "catch": "🎯 {by} unmasks {who}!"
+    },
+    "end": {
+      "title": "Masks off!",
+      "caughtBy": "Caught by {name}",
+      "survived": "Still secret",
+      "catches": "caught ×{n}",
+      "you": "you",
+      "fish": "Fish: {n} of 4"
+    }
+  },
+  "shop": {
+    "skin_peng_scarf": "Scarf penguin",
+    "skin_peng_crown": "Crowned penguin",
+    "skin_peng_ninja": "Ninja penguin"
   }
 }

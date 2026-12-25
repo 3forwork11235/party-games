@@ -1,0 +1,25 @@
+/* Скины пульта (косметика, слот skin). */
+.sp-panel.sp-skin--skin_sub_gold {
+  --metal: linear-gradient(160deg, #fff1b8, #e8b53c 55%, #a9750c);
+  --ink: #3a2800;
+}
+.sp-panel.sp-skin--skin_sub_candy {
+  --metal: repeating-linear-gradient(135deg, #ff9ccb 0 14px, #ffc4e0 14px 28px);
+  --ink: #5a0f3a;
+}
+.sp-panel.sp-skin--skin_sub_retro {
+  --metal: linear-gradient(160deg, #a8733f, #6d4523 55%, #8a5a30);
+  --ink: #ffeec4;
+}
+.sp-panel.sp-skin--skin_sub_retro .sp-device {
+  border-color: #d9b56a;
+  font-family: 'Courier New', monospace;
+}
+.sp-panel.sp-skin--skin_sub_gold .sp-slider__tick--on,
+.sp-panel.sp-skin--skin_sub_candy .sp-slider__tick--on {
+  color: inherit;
+}
+.sp-panel.sp-skin--skin_sub_gold .sp-toggle--on .sp-toggle__label,
+.sp-panel.sp-skin--skin_sub_candy .sp-toggle--on .sp-toggle__label {
+  color: #0b6b3f;
+}

@@ -1,0 +1,259 @@
+/* Пульт: металлические панели с винтами и крупные органы управления. */
+.sp-deck {
+  position: relative;
+}
+.sp-panel {
+  --metal: linear-gradient(160deg, #6b7486, #3d4454 55%, #545d70);
+  --ink: #f4f6fb;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.sp-device {
+  --screw: radial-gradient(circle, #d8dde8 0 2px, #2b303c 3px, transparent 4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 8px 10px;
+  border: 2px solid #232834;
+  border-radius: 12px;
+  background:
+    var(--screw) left 2px top 2px / 10px 10px no-repeat,
+    var(--screw) right 2px top 2px / 10px 10px no-repeat,
+    var(--screw) left 2px bottom 2px / 10px 10px no-repeat,
+    var(--screw) right 2px bottom 2px / 10px 10px no-repeat,
+    var(--metal);
+  color: var(--ink);
+}
+.sp-device__name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.15;
+  font-weight: 800;
+}
+.sp-push,
+.sp-toggle,
+.sp-crank,
+.sp-slider {
+  font: inherit;
+  cursor: pointer;
+  touch-action: none;
+  color: inherit;
+}
+.sp-push {
+  padding: 0;
+  white-space: nowrap;
+  width: 64px;
+  height: 64px;
+  border: 5px solid #2b303c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff9b8f, #e0262f 60%, #96101c);
+  box-shadow: 0 6px 0 #5c0a12;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+}
+.sp-push:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #5c0a12;
+}
+.sp-push.sp-pulse {
+  animation: sp-press 0.2s ease-out;
+}
+.sp-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 68px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.sp-toggle__slot {
+  position: relative;
+  width: 34px;
+  height: 66px;
+  flex: none;
+  border-radius: 17px;
+  background: #1c202a;
+}
+.sp-toggle__lever {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #9aa3b5);
+  transform: translateY(32px);
+  transition: transform 0.12s;
+}
+.sp-toggle--on .sp-toggle__lever {
+  transform: translateY(0);
+  background: radial-gradient(circle at 35% 30%, #d7ffe9, #1fc97c);
+}
+.sp-toggle__label {
+  min-width: 56px;
+  font-size: 12px;
+  font-weight: 900;
+}
+.sp-toggle--on .sp-toggle__label {
+  color: #6dffb4;
+}
+.sp-slider {
+  width: 100%;
+  height: 68px;
+  padding: 16px 12px 0;
+}
+.sp-slider__track {
+  position: relative;
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: #1c202a;
+}
+.sp-slider__knob {
+  position: absolute;
+  top: -10px;
+  width: 24px;
+  height: 30px;
+  margin-left: -12px;
+  border-radius: 7px;
+  background: linear-gradient(#ffe27a, #e09a14);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+.sp-slider__ticks {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px -5px 0;
+}
+.sp-slider__tick {
+  width: 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  opacity: 0.55;
+}
+.sp-slider__tick--on {
+  opacity: 1;
+  color: #ffd84d;
+  transform: scale(1.35);
+}
+.sp-crank {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 72px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.sp-crank__wheel {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 30px);
+  width: 60px;
+  height: 60px;
+  border: 7px solid #e8663c;
+  border-radius: 50%;
+  background:
+    linear-gradient(#e8663c, #e8663c) center / 7px 100% no-repeat,
+    linear-gradient(#e8663c, #e8663c) center / 100% 7px no-repeat,
+    radial-gradient(circle, #ffd84d 0 8px, #2b303c 9px);
+  transition: transform 0.15s ease-out;
+}
+.sp-crank__text {
+  position: relative;
+  margin-top: -12px;
+  font-size: 11px;
+  font-weight: 900;
+  text-shadow: 0 0 4px #000;
+}
+.sp-crank__dots {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  gap: 4px;
+}
+.sp-crank__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1c202a;
+}
+.sp-crank__dot--on {
+  background: #ffd84d;
+}
+@keyframes sp-press {
+  50% {
+    transform: scale(0.9);
+    filter: brightness(1.4);
+  }
+}
+
+/* Низкий экран (360×640): шесть приборов помещаются без прокрутки. */
+@media (max-height: 760px) {
+  .sp-card__label {
+    display: none;
+  }
+  .sp-card__text {
+    min-height: 40px;
+    font-size: 18px;
+  }
+  .sp-feed {
+    height: 50px;
+  }
+  .sp-panel {
+    gap: 6px;
+  }
+  .sp-device {
+    gap: 2px;
+    padding: 4px 6px 6px;
+  }
+  .sp-device__name {
+    min-height: 26px;
+    font-size: 12px;
+  }
+  .sp-push {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 4px;
+  }
+  .sp-toggle,
+  .sp-slider,
+  .sp-crank {
+    height: 60px;
+  }
+  .sp-slider {
+    padding-top: 12px;
+  }
+  .sp-slider__ticks {
+    margin-top: 10px;
+  }
+  .sp-toggle__slot {
+    height: 58px;
+  }
+  .sp-toggle--on .sp-toggle__lever {
+    transform: translateY(0);
+  }
+  .sp-toggle__lever {
+    transform: translateY(24px);
+  }
+  .sp-crank__wheel {
+    left: calc(50% - 25px);
+    width: 50px;
+    height: 50px;
+  }
+}

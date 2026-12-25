@@ -1,5 +1,69 @@
 {
   "game": {
     "title": "Doodle Chain"
+  },
+  "doodle": {
+    "howTo": "How to play",
+    "how1": "✏️ Make up a silly phrase",
+    "how2": "🎨 Draw someone’s phrase, guess someone’s drawing",
+    "how3": "📖 Laugh at the albums and react",
+    "botsHint": "You need at least three. Short of people? Use “🤖 Add bot” above",
+    "rounds": "Rounds",
+    "roundsValue": "Rounds: {n}",
+    "phraseLang": "Language of bots and dice",
+    "round": "Round {n} of {total}",
+    "getReady": "Sharpening pencils…",
+    "step": "Step {n} of {total}",
+    "wait": "Waiting for the others…",
+    "spectator": "This round is running without you — you’ll join the next one",
+    "ready": "Ready {done}/{total}",
+    "done": "Done ✔",
+    "edit": "Edit ✏️",
+    "write": {
+      "title": "Come up with something wild",
+      "placeholder": "E.g. a cat teaching a class",
+      "dice": "Random phrase"
+    },
+    "draw": {
+      "title": "Draw this",
+      "undo": "Undo",
+      "clear": "Clear",
+      "clearSure": "Sure?",
+      "full": "Canvas is full",
+      "color": "Colour {n}",
+      "eraser": "Eraser",
+      "width": "Width {n}"
+    },
+    "guess": {
+      "title": "What is this?!",
+      "placeholder": "Write what you see"
+    },
+    "show": {
+      "album": "Album: {name}",
+      "wrote": "✏️ {name} came up with",
+      "drew": "🎨 {name} drew",
+      "guessed": "🤔 {name} saw…",
+      "next": "Next ▶",
+      "save": "💾 Save album",
+      "own": "This page is yours — let others laugh",
+      "fixed": "📞 The phone works! +3 to every author",
+      "broken": "💥 The phone broke!",
+      "was": "It was: “{text}”",
+      "became": "It became: “{text}”"
+    },
+    "end": {
+      "best": "🏆 Best page of the round",
+      "none": "No reactions. Tough crowd!",
+      "reactions": "Reactions",
+      "author": "By {name}",
+      "fixedList": "📞 The phone survived in albums: {names}",
+      "albums": "Albums",
+      "album": "💾 {name}"
+    }
+  },
+  "shop": {
+    "skin_frame_gold": "Gold frame",
+    "skin_frame_note": "Notebook frame",
+    "skin_frame_neon": "Neon frame"
   }
 }

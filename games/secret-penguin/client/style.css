@@ -1,0 +1,287 @@
+/* Тайный пингвин. Переменные — из packages/ui/src/theme.css. */
+.pg-game,
+.pg-play,
+.pg-lobby,
+.pg-end,
+.pg-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.pg-game [hidden],
+.pg-lobby [hidden] {
+  display: none !important;
+}
+.pg-counter {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.pg-title {
+  font-weight: 700;
+}
+
+/* Правила: лобби и отсчёт */
+.pg-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 14px;
+  line-height: 1.25;
+}
+.pg-rule__icon {
+  font-size: 26px;
+}
+.pg-hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+.pg-rounds {
+  display: flex;
+  gap: 8px;
+}
+.pg-rounds .pg-btn {
+  flex: 1;
+}
+.pg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pg-count {
+  text-align: center;
+  font-size: 72px;
+  font-weight: 800;
+}
+
+/* Льдина */
+.pg-field {
+  position: relative;
+  align-self: center;
+  width: min(100%, max(280px, calc(100dvh - 260px)));
+  aspect-ratio: 1;
+  border: 3px solid transparent;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-sizing: content-box;
+  max-width: calc(100% - 6px);
+}
+.pg-field--throw {
+  border-color: var(--danger);
+  box-shadow: 0 0 14px var(--danger);
+}
+.pg-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+.pg-field--throw .pg-canvas {
+  cursor: crosshair;
+}
+.pg-feed {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  max-width: 85%;
+  pointer-events: none;
+}
+.pg-feed__item {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(18, 30, 56, 0.82);
+  color: #fff;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  animation: pg-in 0.25s ease-out;
+}
+.pg-banner {
+  position: absolute;
+  top: 36%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #fff;
+  font-size: 40px;
+  font-weight: 900;
+  text-shadow:
+    0 3px 0 #c2185b,
+    0 0 18px #ff2bd6;
+  pointer-events: none;
+  opacity: 0.92;
+  animation: pg-beat 0.46s ease-in-out infinite alternate;
+}
+.pg-shimmer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: linear-gradient(120deg, #ff2bd6, #ffd23f, #19e6ff, #7cff6b);
+  opacity: 0.2;
+  animation: pg-hue 1.2s linear infinite;
+}
+
+/* Панель */
+.pg-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pg-fishes {
+  display: flex;
+  gap: 4px;
+}
+.pg-fish {
+  font-size: 20px;
+  opacity: 0.22;
+  filter: grayscale(1);
+}
+.pg-fish--on {
+  opacity: 1;
+  filter: none;
+}
+.pg-balls {
+  display: flex;
+  gap: 4px;
+}
+.pg-ball {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+}
+.pg-ball--on {
+  border-color: #9fd0ee;
+  background: radial-gradient(circle at 35% 35%, #fff 40%, #bfe2f7);
+}
+.pg-btn {
+  min-height: 48px;
+  min-width: 0;
+  padding: 0 6px;
+  touch-action: manipulation;
+}
+.pg-btn--on {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+.pg-where {
+  min-height: 44px;
+  font-size: 13px;
+}
+.pg-status {
+  min-height: 17px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.3;
+}
+.pg-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.pg-throwbtn.pg-btn--on {
+  outline-color: var(--danger);
+}
+
+/* Итоги раунда */
+.pg-end__title {
+  text-align: center;
+  font-size: 20px;
+}
+.pg-end__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pg-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  animation: pg-in 0.35s ease-out var(--d) backwards;
+}
+.pg-row--me {
+  outline: 2px solid var(--accent);
+}
+.pg-icon {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+.pg-row__main {
+  flex: 1;
+  min-width: 0;
+}
+.pg-row__name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.pg-row__you {
+  color: var(--accent);
+  font-size: 12px;
+}
+.pg-row__notes {
+  color: var(--muted);
+  font-size: 12px;
+}
+.pg-row .pg-fish {
+  font-size: 14px;
+}
+.pg-avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  font-size: 18px;
+}
+.pg-row__pts {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ok);
+}
+
+@keyframes pg-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes pg-beat {
+  to {
+    transform: scale(1.1);
+  }
+}
+@keyframes pg-hue {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-banner,
+  .pg-shimmer,
+  .pg-row,
+  .pg-feed__item {
+    animation: none;
+  }
+}

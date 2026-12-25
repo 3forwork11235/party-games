@@ -1,0 +1,232 @@
+/* Ночная кухня, карта и бабушка. */
+.fr-scene {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 150px;
+  padding: 6px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: linear-gradient(#0e1440, #1b2560 70%, #3a2a2a 70%, #2a1c1c);
+  color: #f4f6ff;
+  container-type: size;
+}
+.fr-moon {
+  position: absolute;
+  top: 30px;
+  left: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff3c4;
+  box-shadow: 0 0 18px #fff3c4;
+}
+.fr-fridge {
+  position: absolute;
+  right: 0;
+  top: 18%;
+  bottom: 14%;
+  width: 34%;
+  background: linear-gradient(100deg, transparent, rgba(150, 220, 255, 0.45));
+  clip-path: polygon(100% 0, 100% 100%, 0 90%, 0 30%);
+}
+.fr-trail,
+.fr-stagecard,
+.fr-table,
+.fr-banner {
+  position: relative;
+}
+.fr-trail {
+  display: flex;
+  justify-content: flex-end;
+  gap: 3px;
+  width: 100%;
+  min-height: 22px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.fr-trail__chip {
+  padding: 1px 4px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+}
+.fr-stagecard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 0;
+  max-width: 100%;
+}
+.fr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: clamp(58px, calc(100cqh - 90px), 140px);
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  border: 3px solid #fff;
+  background: #fff8e6;
+  color: #3a2200;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  animation: fr-flip 0.5s ease;
+}
+.fr-card__emoji {
+  font-size: clamp(28px, 16cqh, 58px);
+  line-height: 1.1;
+}
+.fr-card__value {
+  font-size: clamp(16px, 9cqh, 30px);
+  font-weight: 900;
+  line-height: 1;
+}
+.fr-card--back {
+  background: repeating-linear-gradient(45deg, #4b3a8c 0 8px, #3b2d72 8px 16px);
+  color: #fff;
+  animation: fr-shake 0.3s ease 4;
+}
+.fr-card--noise {
+  background: #ff5c5c;
+  animation:
+    fr-flip 0.5s ease,
+    fr-shake 0.2s 0.5s 4;
+}
+.fr-card--cake {
+  background: #ffd1ec;
+}
+.fr-caption {
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+  text-shadow: 0 1px 4px #000;
+}
+.fr-table {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.fr-table__item {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.4);
+}
+.fr-table__cake {
+  color: #ffc4e4;
+  animation: fr-pulse 1.2s infinite;
+}
+.fr-banner {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 4px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #ffd54a;
+  color: #2b1a00;
+  font-weight: 900;
+  font-size: 14px;
+  text-align: center;
+  animation: fr-pop 0.4s ease;
+}
+.fr-granny {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: radial-gradient(circle, #fff3b0, #e8a62c);
+  color: #3a1200;
+  z-index: 2;
+  animation: fr-light 0.6s steps(2) 1;
+}
+.fr-granny__door {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 110px;
+  height: 52cqh;
+  border: 6px solid #6b3b12;
+  border-bottom: 0;
+  border-radius: 55px 55px 0 0;
+  background: #fffbe0;
+}
+.fr-granny__body {
+  font-size: min(70px, 38cqh);
+  line-height: 1;
+  filter: brightness(0.15);
+  animation: fr-loom 0.6s ease;
+}
+.fr-granny__pin {
+  position: absolute;
+  right: -18px;
+  top: 30%;
+  width: 56px;
+  height: 14px;
+  border-radius: 7px;
+  background: #2a1200;
+  box-shadow:
+    -10px 0 0 -4px #2a1200,
+    10px 0 0 -4px #2a1200;
+  animation: fr-swing 0.35s ease-in-out infinite alternate;
+}
+.fr-granny__shout {
+  font-size: clamp(22px, 9vw, 34px);
+  font-weight: 900;
+  animation: fr-shake 0.25s ease 6;
+}
+.fr-granny__culprit {
+  font-weight: 700;
+  font-size: 14px;
+}
+@keyframes fr-flip {
+  from {
+    transform: rotateY(90deg) scale(1.25);
+  }
+}
+@keyframes fr-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes fr-light {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fr-loom {
+  from {
+    transform: scale(0.3);
+  }
+}
+@keyframes fr-swing {
+  from {
+    transform: rotate(-55deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fr-game *,
+  .fr-game::after,
+  .fr-end * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

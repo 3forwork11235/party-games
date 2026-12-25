@@ -1,0 +1,220 @@
+/* Фон подлодки, вода, мигалка, события, кляксы. */
+.sp-bubbles,
+.sp-water,
+.sp-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.sp-bubbles span {
+  position: absolute;
+  bottom: -30px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(140, 220, 255, 0.35);
+  border-radius: 50%;
+  animation: sp-rise 9s linear infinite;
+}
+.sp-bubbles span:nth-child(1) {
+  left: 4%;
+}
+.sp-bubbles span:nth-child(2) {
+  left: 17%;
+  animation-delay: -5s;
+  animation-duration: 12s;
+}
+.sp-bubbles span:nth-child(3) {
+  left: 31%;
+  animation-delay: -2s;
+  width: 8px;
+  height: 8px;
+}
+.sp-bubbles span:nth-child(4) {
+  left: 46%;
+  animation-delay: -7s;
+  animation-duration: 14s;
+}
+.sp-bubbles span:nth-child(5) {
+  left: 60%;
+  animation-delay: -1s;
+}
+.sp-bubbles span:nth-child(6) {
+  left: 72%;
+  animation-delay: -6s;
+  width: 20px;
+  height: 20px;
+}
+.sp-bubbles span:nth-child(7) {
+  left: 85%;
+  animation-delay: -3s;
+  animation-duration: 11s;
+}
+.sp-bubbles span:nth-child(8) {
+  left: 95%;
+  animation-delay: -8s;
+}
+.sp-water {
+  background: linear-gradient(rgba(60, 170, 230, 0.55), rgba(10, 70, 140, 0.55));
+  border-top: 4px solid rgba(190, 235, 255, 0.8);
+  transform: translateY(100%);
+  transition: transform 0.6s;
+}
+.sp-flash {
+  z-index: 400;
+  background: var(--danger);
+  opacity: 0;
+}
+.sp-flash--on {
+  animation: sp-flash 0.45s ease-out;
+}
+.sp-game--danger::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 60px 14px #ff2638;
+  animation: sp-alarm 0.9s ease-in-out infinite alternate;
+}
+.sp-top--shake {
+  animation: sp-shake 0.35s;
+}
+.sp-top--ok {
+  animation: sp-glow 0.4s;
+}
+
+.sp-event {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(8, 16, 40, 0.94);
+  color: #fff;
+}
+.sp-event__title {
+  font-size: 32px;
+  font-weight: 900;
+}
+.sp-event__hint {
+  font-size: 17px;
+}
+.sp-event__count {
+  font-size: 30px;
+  font-weight: 800;
+}
+.sp-event__time {
+  width: min(320px, 90%);
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.2);
+}
+.sp-event__fill {
+  height: 100%;
+  transform-origin: left;
+  background: #ffd84d;
+}
+.sp-octopus,
+.sp-hold {
+  width: 220px;
+  height: 220px;
+  border: 0;
+  border-radius: 50%;
+  font: inherit;
+  cursor: pointer;
+  touch-action: none;
+}
+.sp-octopus {
+  font-size: 140px;
+  line-height: 1;
+  background: radial-gradient(circle, #7b4bd1, #2c1a5e);
+}
+.sp-octopus--hit {
+  transform: scale(0.92) rotate(6deg);
+}
+.sp-hold {
+  font-size: 30px;
+  font-weight: 900;
+  color: #2b2100;
+  background: radial-gradient(circle at 35% 30%, #fff0a8, #f2b632);
+  box-shadow: 0 10px 0 #8a5d08;
+}
+.sp-hold--on {
+  transform: translateY(8px);
+  box-shadow: 0 2px 0 #8a5d08;
+  background: radial-gradient(circle at 35% 30%, #c9ffe2, #1fc97c);
+}
+.sp-event--tilt > :not(.sp-hold) {
+  transform: rotate(-4deg);
+}
+
+.sp-ink {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.sp-blot::after {
+  content: '👆';
+  font-size: 26px;
+}
+.sp-blot {
+  position: absolute;
+  width: 112px;
+  height: 100px;
+  border: 0;
+  border-radius: 46% 54% 38% 62% / 55% 42% 58% 45%;
+  background: #0a0612;
+  box-shadow:
+    34px 22px 0 -26px #0a0612,
+    -28px -18px 0 -30px #0a0612,
+    0 0 14px #0a0612;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: sp-pop 0.25s ease-out;
+}
+@keyframes sp-rise {
+  to {
+    transform: translateY(-105vh);
+  }
+}
+@keyframes sp-flash {
+  from {
+    opacity: 0.55;
+  }
+}
+@keyframes sp-alarm {
+  from {
+    opacity: 0.2;
+  }
+}
+@keyframes sp-shake {
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
+@keyframes sp-glow {
+  50% {
+    filter: brightness(1.7);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-bubbles {
+    display: none;
+  }
+  .sp-game *,
+  .sp-result *,
+  .sp-game::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

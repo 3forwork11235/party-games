@@ -1,42 +1,85 @@
-import type { GameContext, GameView } from '@party/ui/app-shell';
-import { MSG_TAP } from '../shared/messages.js';
-import type { DoodleChainPublicState } from '../shared/types.js';
+import { h } from '@party/ui';
+import type { GameView } from '@party/ui/app-shell';
+import type { DoodleChainPublicState as State } from '../shared/types.js';
+import { createDrawPanel } from './drawPanel.js';
+import { createShowPanel } from './show.js';
+import { clearPages, getPage, listenPages } from './store.js';
+import { createTextPanel } from './textPanel.js';
+import { listOf, type Ctx } from './util.js';
+import { createYouTracker } from './you.js';
 
-/** Монтирует игровое поле в container. Пока — пустой canvas, по нажатию шлёт намерение. */
-export function mountGame(
-  container: HTMLElement,
-  ctx: GameContext<DoodleChainPublicState>,
-): GameView<DoodleChainPublicState> {
-  const canvas = document.createElement('canvas');
-  canvas.className = 'p-no-context';
-  canvas.style.cssText = 'width:100%;flex:1;min-height:240px;touch-action:none';
-  container.append(canvas);
+/** countdown → стадии round: write/guess (текст), draw (холст), show (альбомы). */
+export function mountGame(container: HTMLElement, ctx: Ctx): GameView<State> {
+  const { t, me } = ctx;
+  let last: State | null = null;
+  let raf = 0;
 
-  const draw = (taps: number): void => {
-    const g = canvas.getContext('2d');
-    if (!g) return;
-    canvas.width = canvas.clientWidth || 320;
-    canvas.height = canvas.clientHeight || 320;
-    g.fillStyle = '#1b1f2a';
-    g.fillRect(0, 0, canvas.width, canvas.height);
-    g.fillStyle = '#fff';
-    g.font = '48px sans-serif';
-    g.textAlign = 'center';
-    g.fillText(String(taps), canvas.width / 2, canvas.height / 2);
+  const refresh = (): void => {
+    if (last) render(last);
+  };
+  const tracker = createYouTracker(ctx.client, refresh);
+  const offPages = listenPages(ctx.client, refresh);
+  const text = createTextPanel(ctx);
+  const draw = createDrawPanel(ctx);
+  const show = createShowPanel(ctx);
+
+  const countNum = h('div', { class: 'dc-count__num' });
+  const countText = h('div', { class: 'dc-count__text' });
+  const count = h('div', { class: 'dc-count' }, [
+    h('div', { class: 'dc-bigemoji dc-wiggle' }, '✏️'),
+    countNum,
+    countText,
+  ]);
+  const watch = h('div', { class: 'dc-count' }, [h('div', { class: 'dc-count__text' })]);
+  const root = h('div', { class: 'dc-root' }, [count, watch, text.el, draw.el, show.el]);
+  container.append(root);
+
+  const tick = (): void => {
+    raf = 0;
+    if (!last || last.phase !== 'countdown') return;
+    const left = Math.max(0, last.phaseEndsAt - ctx.client.serverNow());
+    countNum.textContent = String(Math.max(1, Math.ceil(left / 1000)));
+    raf = requestAnimationFrame(tick);
   };
 
-  const onTap = (e: PointerEvent): void => {
-    ctx.client.sendGame(MSG_TAP, { x: e.offsetX, y: e.offsetY });
-  };
-  canvas.addEventListener('pointerdown', onTap);
+  function render(state: State): void {
+    const stage = state.phase === 'round' ? state.stage : '';
+    const playing = listOf(state.order).includes(me);
+    const input = stage === 'write' || stage === 'draw' || stage === 'guess';
+    const you = tracker.get(state.round, state.step);
+
+    count.hidden = !(state.phase === 'countdown' || (state.phase === 'round' && stage === ''));
+    countText.textContent = `${t('doodle.round', { n: state.round, total: state.totalRounds })} · ${t('doodle.getReady')}`;
+    watch.hidden = !(input && !playing);
+    (watch.firstChild as HTMLElement).textContent = t('doodle.spectator');
+    text.el.hidden = !(playing && (stage === 'write' || stage === 'guess'));
+    draw.el.hidden = !(playing && stage === 'draw');
+    show.el.hidden = stage !== 'show';
+    if (!text.el.hidden) text.update(state, you);
+    if (!draw.el.hidden) draw.update(state, you);
+    if (stage === 'show') show.update(state);
+    tracker.sync(
+      (input && playing && !you) || (stage === 'show' && !getPage(state.album, state.page)),
+    );
+  }
 
   return {
     update(state) {
-      draw(state.taps);
+      last = state;
+      if (state.phase === 'countdown') {
+        clearPages();
+        if (!raf) tick();
+      }
+      render(state);
     },
     destroy() {
-      canvas.removeEventListener('pointerdown', onTap);
-      canvas.remove();
+      cancelAnimationFrame(raf);
+      tracker.destroy();
+      offPages();
+      text.destroy();
+      draw.destroy();
+      show.destroy();
+      root.remove();
     },
   };
 }

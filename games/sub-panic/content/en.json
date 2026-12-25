@@ -1,5 +1,57 @@
 {
   "game": {
     "title": "Sub Panic"
+  },
+  "sp": {
+    "how": "How to play",
+    "h1": "Everyone gets a panel of silly gadgets. Your order is usually for SOMEONE ELSE’S panel: shout it out loud!",
+    "h2": "Listen and work your own gadgets. In time — the sub dives deeper. Too late — the hull cracks.",
+    "h3": "Octopus — tap together. Tilt — everybody hold on. Ink — wipe it off.",
+    "botsHint": "Playing alone? Add bots with the “🤖 Add bot” button above",
+    "noVoice": "No voice chat? Tap “📣 Shout” and everyone will see your order.",
+    "rounds": "Dives",
+    "lang": "Gadget names",
+    "dive": "Dive {round} of {total}",
+    "ready": "Check your panel and take a deep breath!",
+    "shout": "📣 Shout",
+    "yell": "Shout it:",
+    "waitOrder": "Waiting for a new order…",
+    "loading": "Opening your panel…",
+    "hull": "Hull",
+    "depth": "Depth",
+    "mute": "Sound",
+    "blot": "Wipe the ink",
+    "panel": "Your panel",
+    "on": "ON",
+    "off": "OFF",
+    "press": "PUSH",
+    "spin": "SPIN",
+    "cmd": {
+      "button": "Hit “{name}”!",
+      "toggleOn": "Turn on “{name}”!",
+      "toggleOff": "Turn off “{name}”!",
+      "slider": "“{name}” to {value}!",
+      "crank": "Crank “{name}”!"
+    },
+    "octopus": "Octopus attack!",
+    "octopusHint": "Tap it all together!",
+    "tilt": "We are tilting!",
+    "tiltHint": "Everybody hold at the same time!",
+    "hold": "HOLD ON!",
+    "holdCount": "Holding: {done}/{total}",
+    "win": "We made it!",
+    "sunk": "Glug-glug…",
+    "late": "Not deep enough…",
+    "winSub": "+5 points each — teamwork!",
+    "sunkSub": "The sub flooded. Shout louder!",
+    "lateSub": "Time is up. Next dive for sure!",
+    "colDone": "Done",
+    "colVoiced": "Heard",
+    "colPoints": "Points"
+  },
+  "shop": {
+    "skin_sub_gold": "Gold panel",
+    "skin_sub_candy": "Candy panel",
+    "skin_sub_retro": "Retro panel"
   }
 }

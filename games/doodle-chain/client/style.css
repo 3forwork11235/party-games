@@ -1,0 +1,211 @@
+/* Каракули по кругу. Переменные — из packages/ui/src/theme.css. */
+.dc-root,
+.dc-panel,
+.dc-lobby,
+.dc-how,
+.dc-settings,
+.dc-reveal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dc-root,
+.dc-panel {
+  flex: 1;
+  min-height: 0;
+}
+.dc-root [hidden],
+.dc-lobby [hidden] {
+  display: none !important;
+}
+.dc-head {
+  text-align: center;
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 15px;
+}
+.dc-status,
+.dc-label {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.dc-prompt {
+  text-align: center;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  background: #ffd60a;
+  color: #2b2140;
+  transform: rotate(-1deg);
+}
+.dc-bigemoji {
+  font-size: 64px;
+  line-height: 1.1;
+  text-align: center;
+}
+.dc-wiggle {
+  animation: dc-wiggle 0.9s ease-in-out infinite;
+}
+.dc-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 0;
+  text-align: center;
+}
+.dc-count__num {
+  font-size: 80px;
+  font-weight: 800;
+}
+.dc-count__text {
+  color: var(--muted);
+}
+
+/* Квадрат, вписанный в свободную высоту */
+.dc-fit {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 180px;
+}
+.dc-fit > .dc-frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.dc-frame {
+  box-sizing: border-box;
+  border: 5px solid var(--surface-2);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+.dc-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.dc-canvas--pad {
+  touch-action: none;
+  cursor: crosshair;
+}
+.dc-frame--skin_frame_gold {
+  border-color: #e0a92e;
+  box-shadow: inset 0 0 0 2px #fff1b8;
+}
+.dc-frame--skin_frame_note {
+  border-color: #8ab4e8;
+  border-style: dashed;
+}
+.dc-frame--skin_frame_neon {
+  border-color: #19e6ff;
+  box-shadow: 0 0 10px #19e6ff;
+}
+
+.dc-palette {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+.dc-tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 1fr 1.4fr;
+  gap: 4px;
+}
+.dc-swatch,
+.dc-tool {
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+}
+.dc-swatch {
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 30%);
+}
+.dc-tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  color: var(--text);
+}
+.dc-swatch[aria-pressed='true'],
+.dc-tool[aria-pressed='true'] {
+  border-color: var(--accent);
+  transform: scale(1.06);
+}
+.dc-tool--armed {
+  background: var(--danger);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.dc-swatch:disabled,
+.dc-tool:disabled {
+  opacity: 0.4;
+}
+.dc-dot {
+  border-radius: 50%;
+  background: currentColor;
+}
+.dc-done {
+  flex: 0 0 auto;
+}
+
+.dc-row {
+  display: flex;
+  gap: 8px;
+}
+.dc-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+}
+.dc-dice {
+  font-size: 24px;
+  padding: 0 14px;
+}
+
+.dc-how__card {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.dc-how__card:nth-child(2) {
+  transform: rotate(-0.8deg);
+}
+.dc-how__card:nth-child(3) {
+  transform: rotate(0.8deg);
+}
+.dc-how__card:nth-child(4) {
+  transform: rotate(-0.5deg);
+}
+.dc-opt {
+  flex: 1;
+}
+.dc-opt--on {
+  background: var(--accent);
+  color: #fff;
+}
+@keyframes dc-wiggle {
+  50% {
+    transform: rotate(-12deg) translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dc-wiggle {
+    animation: none;
+  }
+}
+.dc-draw {
+  gap: 6px;
+}

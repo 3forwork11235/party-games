@@ -1,5 +1,40 @@
 {
-  "game": {
-    "title": "Ram Rumble"
+  "game": { "title": "Ram Rumble" },
+  "ram": {
+    "howTo": "How to play",
+    "how": {
+      "move": "Run around the floe: drag on the field (or use WASD and arrows)",
+      "dash": "Hold “🐏”, charge up and release (or Space). Butt everyone into the water!",
+      "gull": "Fell in? You're a seagull now: throw snowballs at survivors for revenge"
+    },
+    "botsHint": "Playing solo? Add bots with the “🤖 Add bot” button above",
+    "rounds": "Rounds",
+    "roundsValue": "Rounds: {n}",
+    "dash": "🐏 Hold",
+    "sound": "Sound",
+    "itsYou": "That's you!",
+    "alive": "Alive: {k}/{n}",
+    "gullHint": "Tap the floe to throw a snowball",
+    "gullWait": "Rolling a snowball…",
+    "baa": "Baa!",
+    "baaLong": "Baa-a-a-a!",
+    "weather": {
+      "normal": { "name": "Plain ice", "desc": "A fair fight. The floe starts melting soon!" },
+      "slick": { "name": "Ice rink", "desc": "Slippery! Braking is barely a thing" },
+      "wind": { "name": "Windy", "desc": "It blows everyone about and keeps turning" },
+      "mini": { "name": "Tiny floe", "desc": "Cramped, and it melts early" },
+      "bouncy": { "name": "Bouncy", "desc": "Bumps are one and a half times stronger" }
+    },
+    "item": { "giant": "Giant!", "pepper": "Pepper!", "wool": "Fluff coat!" },
+    "feed": { "knocked": "{a} knocked off {b}", "self": "{b} slipped in" },
+    "reason": { "survived": "stayed on the floe", "knocked": "knocked off by {name}", "self": "slipped in" },
+    "knocks": "knocked off ×{n}",
+    "nextWeather": "Next: {name}",
+    "lastRound": "That was the last round!"
+  },
+  "shop": {
+    "skin_ram_gold": "Golden Fleece ram",
+    "skin_ram_rainbow": "Rainbow ram",
+    "skin_ram_robot": "Robot ram"
   }
 }

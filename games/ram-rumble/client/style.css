@@ -1,0 +1,301 @@
+/* Бараний бой. Переменные — из packages/ui/src/theme.css. */
+.ram-game,
+.ram-lobby,
+.ram-reveal,
+.ram-how,
+.ram-places {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.ram-game {
+  flex: 1;
+}
+.ram-game [hidden],
+.ram-lobby [hidden] {
+  display: none !important;
+}
+.ram-hud {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ram-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.ram-mute {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 20px;
+  cursor: pointer;
+}
+.ram-stage {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #0b3a66;
+  touch-action: none;
+}
+.ram-stage--gull {
+  cursor: crosshair;
+}
+.ram-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ram-feed {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  max-width: 70%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  pointer-events: none;
+}
+.ram-feed__line {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 20, 40, 0.6);
+  color: #fff;
+  font-size: 12px;
+  animation: ram-in 0.3s ease-out;
+}
+
+/* Карточка погоды на отсчёте */
+.ram-card {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.95);
+  color: #10253f;
+  pointer-events: none;
+  animation: ram-in 0.4s ease-out;
+}
+.ram-card__emoji {
+  font-size: 46px;
+  line-height: 1;
+}
+.ram-card__text {
+  flex: 1;
+  min-width: 0;
+}
+.ram-card__name {
+  font-size: 20px;
+  font-weight: 800;
+}
+.ram-card__desc {
+  font-size: 13px;
+}
+.ram-card__count {
+  font-size: 48px;
+  font-weight: 900;
+}
+
+/* Управление */
+.ram-stick {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  background: rgba(0, 20, 40, 0.25);
+  pointer-events: none;
+}
+.ram-stick__knob {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+}
+.ram-dash {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 96px;
+  height: 96px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #ffa94d, #f03e3e);
+  color: #fff;
+  font: inherit;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.15;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+  touch-action: none;
+  cursor: pointer;
+}
+.ram-dash--on {
+  transform: translateY(4px) scale(0.93);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+.ram-stage--cooldown .ram-dash {
+  filter: grayscale(0.7) brightness(0.8);
+}
+
+/* Чайка */
+.ram-gull {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: rgba(0, 20, 40, 0.75);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  pointer-events: none;
+}
+.ram-gull__track {
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+.ram-gull__bar {
+  height: 100%;
+  background: #74c0fc;
+  transform-origin: left;
+}
+.ram-gull--ready .ram-gull__bar {
+  background: var(--ok);
+}
+
+/* Лобби */
+.ram-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.ram-how__card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 14px;
+}
+.ram-how__emoji {
+  font-size: 28px;
+}
+.ram-how__hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+.ram-rounds__row {
+  display: flex;
+  gap: 8px;
+}
+.ram-rounds__opt {
+  flex: 1;
+  min-height: 48px;
+}
+.ram-rounds__opt--on {
+  outline: 3px solid var(--accent);
+}
+
+/* Итоги раунда */
+.ram-place {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface);
+  animation: ram-in 0.35s ease-out backwards;
+}
+.ram-place--me {
+  border-color: var(--accent);
+}
+.ram-place__num {
+  width: 26px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 20px;
+}
+.ram-place__avatar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+.ram-place__text {
+  flex: 1;
+  min-width: 0;
+}
+.ram-place__nick {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ram-place__reason {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.ram-place__score {
+  text-align: right;
+}
+.ram-place__plus {
+  color: var(--ok);
+  font-weight: 800;
+  font-size: 20px;
+}
+.ram-place__total {
+  color: var(--muted);
+  font-size: 12px;
+}
+.ram-next {
+  text-align: center;
+  color: var(--muted);
+}
+@keyframes ram-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ram-feed__line,
+  .ram-card,
+  .ram-place {
+    animation: none;
+  }
+}
