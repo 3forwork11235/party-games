@@ -116,6 +116,40 @@ importers:
         specifier: ~0.16.3
         version: 0.16.3(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/tools@0.16.20(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/ws-transport@0.16.5(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))))(colyseus.js@0.16.22)
 
+  games/doodle-chain:
+    dependencies:
+      '@colyseus/schema':
+        specifier: ^3.0.76
+        version: 3.0.76
+      '@party/analytics':
+        specifier: workspace:*
+        version: link:../../packages/analytics
+      '@party/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@party/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
+      '@party/monetization':
+        specifier: workspace:*
+        version: link:../../packages/monetization
+      '@party/platform':
+        specifier: workspace:*
+        version: link:../../packages/platform
+      '@party/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      colyseus:
+        specifier: ~0.16.5
+        version: 0.16.5(@colyseus/auth@0.16.6(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(express@5.3.0))(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/redis-driver@0.16.1(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/redis-presence@0.16.4(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/schema@3.0.76)(@colyseus/uwebsockets-transport@0.16.11(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0)))(@colyseus/ws-transport@0.16.5(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0)))
+      colyseus.js:
+        specifier: ^0.16.22
+        version: 0.16.22
+    devDependencies:
+      '@colyseus/testing':
+        specifier: ~0.16.3
+        version: 0.16.3(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/tools@0.16.20(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/ws-transport@0.16.5(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))))(colyseus.js@0.16.22)
+
   games/elite-billiards:
     dependencies:
       '@colyseus/schema':
@@ -150,7 +184,143 @@ importers:
         specifier: ~0.16.3
         version: 0.16.3(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/tools@0.16.20(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/ws-transport@0.16.5(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))))(colyseus.js@0.16.22)
 
+  games/fridge-raid:
+    dependencies:
+      '@colyseus/schema':
+        specifier: ^3.0.76
+        version: 3.0.76
+      '@party/analytics':
+        specifier: workspace:*
+        version: link:../../packages/analytics
+      '@party/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@party/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
+      '@party/monetization':
+        specifier: workspace:*
+        version: link:../../packages/monetization
+      '@party/platform':
+        specifier: workspace:*
+        version: link:../../packages/platform
+      '@party/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      colyseus:
+        specifier: ~0.16.5
+        version: 0.16.5(@colyseus/auth@0.16.6(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(express@5.3.0))(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/redis-driver@0.16.1(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/redis-presence@0.16.4(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/schema@3.0.76)(@colyseus/uwebsockets-transport@0.16.11(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0)))(@colyseus/ws-transport@0.16.5(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0)))
+      colyseus.js:
+        specifier: ^0.16.22
+        version: 0.16.22
+    devDependencies:
+      '@colyseus/testing':
+        specifier: ~0.16.3
+        version: 0.16.3(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/tools@0.16.20(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/ws-transport@0.16.5(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))))(colyseus.js@0.16.22)
+
+  games/ram-rumble:
+    dependencies:
+      '@colyseus/schema':
+        specifier: ^3.0.76
+        version: 3.0.76
+      '@party/analytics':
+        specifier: workspace:*
+        version: link:../../packages/analytics
+      '@party/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@party/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
+      '@party/monetization':
+        specifier: workspace:*
+        version: link:../../packages/monetization
+      '@party/platform':
+        specifier: workspace:*
+        version: link:../../packages/platform
+      '@party/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      colyseus:
+        specifier: ~0.16.5
+        version: 0.16.5(@colyseus/auth@0.16.6(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(express@5.3.0))(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/redis-driver@0.16.1(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/redis-presence@0.16.4(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/schema@3.0.76)(@colyseus/uwebsockets-transport@0.16.11(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0)))(@colyseus/ws-transport@0.16.5(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0)))
+      colyseus.js:
+        specifier: ^0.16.22
+        version: 0.16.22
+    devDependencies:
+      '@colyseus/testing':
+        specifier: ~0.16.3
+        version: 0.16.3(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/tools@0.16.20(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/ws-transport@0.16.5(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))))(colyseus.js@0.16.22)
+
+  games/secret-penguin:
+    dependencies:
+      '@colyseus/schema':
+        specifier: ^3.0.76
+        version: 3.0.76
+      '@party/analytics':
+        specifier: workspace:*
+        version: link:../../packages/analytics
+      '@party/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@party/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
+      '@party/monetization':
+        specifier: workspace:*
+        version: link:../../packages/monetization
+      '@party/platform':
+        specifier: workspace:*
+        version: link:../../packages/platform
+      '@party/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      colyseus:
+        specifier: ~0.16.5
+        version: 0.16.5(@colyseus/auth@0.16.6(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(express@5.3.0))(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/redis-driver@0.16.1(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/redis-presence@0.16.4(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/schema@3.0.76)(@colyseus/uwebsockets-transport@0.16.11(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0)))(@colyseus/ws-transport@0.16.5(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0)))
+      colyseus.js:
+        specifier: ^0.16.22
+        version: 0.16.22
+    devDependencies:
+      '@colyseus/testing':
+        specifier: ~0.16.3
+        version: 0.16.3(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/tools@0.16.20(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/ws-transport@0.16.5(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))))(colyseus.js@0.16.22)
+
   games/spy:
+    dependencies:
+      '@colyseus/schema':
+        specifier: ^3.0.76
+        version: 3.0.76
+      '@party/analytics':
+        specifier: workspace:*
+        version: link:../../packages/analytics
+      '@party/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@party/i18n':
+        specifier: workspace:*
+        version: link:../../packages/i18n
+      '@party/monetization':
+        specifier: workspace:*
+        version: link:../../packages/monetization
+      '@party/platform':
+        specifier: workspace:*
+        version: link:../../packages/platform
+      '@party/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      colyseus:
+        specifier: ~0.16.5
+        version: 0.16.5(@colyseus/auth@0.16.6(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(express@5.3.0))(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/redis-driver@0.16.1(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/redis-presence@0.16.4(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/schema@3.0.76)(@colyseus/uwebsockets-transport@0.16.11(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0)))(@colyseus/ws-transport@0.16.5(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0)))
+      colyseus.js:
+        specifier: ^0.16.22
+        version: 0.16.22
+    devDependencies:
+      '@colyseus/testing':
+        specifier: ~0.16.3
+        version: 0.16.3(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/tools@0.16.20(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))(@colyseus/ws-transport@0.16.5(@colyseus/core@0.16.26(@colyseus/schema@3.0.76)(@pm2/io@6.1.0))))(colyseus.js@0.16.22)
+
+  games/sub-panic:
     dependencies:
       '@colyseus/schema':
         specifier: ^3.0.76
@@ -315,12 +485,27 @@ importers:
       '@game/demo-clicker':
         specifier: workspace:*
         version: link:../games/demo-clicker
+      '@game/doodle-chain':
+        specifier: workspace:*
+        version: link:../games/doodle-chain
       '@game/elite-billiards':
         specifier: workspace:*
         version: link:../games/elite-billiards
+      '@game/fridge-raid':
+        specifier: workspace:*
+        version: link:../games/fridge-raid
+      '@game/ram-rumble':
+        specifier: workspace:*
+        version: link:../games/ram-rumble
+      '@game/secret-penguin':
+        specifier: workspace:*
+        version: link:../games/secret-penguin
       '@game/spy':
         specifier: workspace:*
         version: link:../games/spy
+      '@game/sub-panic':
+        specifier: workspace:*
+        version: link:../games/sub-panic
       '@game/white-crow':
         specifier: workspace:*
         version: link:../games/white-crow
@@ -1851,6 +2036,7 @@ packages:
 
   jwk-to-pem@2.0.7:
     resolution: {integrity: sha512-cSVphrmWr6reVchuKQZdfSs4U9c5Y4hwZggPoz6cbVnTpAVgGRpEuQng86IyqLeGZlhTh+c4MAreB6KbdQDKHQ==}
+    deprecated: use 'node:crypto' directly instead
 
   jws@4.0.1:
     resolution: {integrity: sha512-EKI/M/yqPncGUUh44xz0PxSidXFr/+r0pA70+gIYhjv+et7yxM+s29Y+VGDkovRofQem0fs7Uvf4+YmAdyRduA==}
