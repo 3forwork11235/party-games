@@ -107,6 +107,13 @@ describe('SubPanicRoom', () => {
     const [a] = (await join('fast', 1)) as [R];
     const you = listen<YouMessage>(a, MSG_YOU);
     const shouts = listen<ShoutMessage>(a, MSG_SHOUT);
+    // Человек выполняет то, что кричат боты про его пульт: иначе все команды могут выпасть ему.
+    a.onMessage(MSG_SHOUT, (m: ShoutMessage) => {
+      const mine = latest(you)?.panel.find((d) => d.name === m.name);
+      if (!mine) return;
+      const taps = m.kind === 'crank' ? 5 : 1;
+      for (let i = 0; i < taps; i++) a.send(MSG_ACT, { deviceId: mine.id, value: m.value });
+    });
     a.send('core:addBot', {});
     a.send('core:addBot', {});
     await waitFor(() => st(a).players.size === 3);
